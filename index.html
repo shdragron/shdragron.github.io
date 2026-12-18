@@ -153,6 +153,23 @@ body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-in
 
 footer{border-top:1px solid var(--line); background:var(--bg)}
 footer .container{padding-block:24px max(28px, env(safe-area-inset-bottom, 0px)); font-size:.8125rem; color:var(--muted); text-align:center}
+
+.avatar{border-radius:14px}
+.menu a{position:relative}
+.menu a[aria-current]{color:var(--link)}
+.menu a[aria-current]::after{content:"";position:absolute;inset:auto 0 -6px;height:2px;background:var(--accent)}
+.burger{display:none}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .icons a,.btns a,.btns button,a.media{transition:transform .2s,box-shadow .2s,background .2s,color .2s}
+ .icons a:hover,.btns a:hover,.btns button:hover,a.media:hover{transform:translateY(-2px)}
+ a.media:hover{box-shadow:0 5px 14px #0002}
+}
+@media(max-width:700px){
+ .nav .container{gap:10px}
+ .burger{display:block;order:4;border:none;background:none;color:var(--fg);font-size:21px;cursor:pointer;width:42px;height:44px}
+ .menu.open{display:grid;gap:20px;position:absolute;inset:100% 0 auto;padding:20px 24px 28px;background:var(--bg);box-shadow:0 10px 14px #0001}
+ .menu a{width:fit-content;padding-block:4px}
+}
 </style>
 </head>
 <body>
@@ -389,6 +406,31 @@ const DATA = {
     try { navigator.clipboard.writeText(el.textContent).then(() => { b.textContent = "Copied"; reset(); }, sel); } catch(err){ sel(); }
   });
 })();
+</script>
+<script>
+(()=>{
+ const menu=document.querySelector('.menu'),button=document.createElement('button')
+ menu.id='sections';button.className='burger';button.setAttribute('aria-controls',menu.id)
+ menu.before(button)
+ function open(on){
+  menu.classList.toggle('open',on)
+  button.setAttribute('aria-expanded',on)
+  button.setAttribute('aria-label',on?'Close menu':'Open menu')
+  button.textContent=on?'×':'☰'
+ }
+ open(false)
+ button.onclick=()=>open(!menu.classList.contains('open'))
+ document.addEventListener('click',e=>{if(e.target!==button)open(false)})
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open')){open(false);button.focus()}})
+ document.addEventListener('focusin',e=>{if(e.target!==button&&!menu.contains(e.target))open(false)})
+ const links=[...menu.querySelectorAll('a')],sections=links.map(a=>document.querySelector(a.hash))
+ function update(){
+  let active=sections.filter(s=>s.getBoundingClientRect().top<=Math.min(180,innerHeight*.3)).pop()
+  if(scrollY+innerHeight>=document.documentElement.scrollHeight-2)active=sections.at(-1)
+  links.forEach((a,i)=>sections[i]===active?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'))
+ }
+ addEventListener('scroll',update,{passive:true});addEventListener('resize',()=>{open(false);update()});addEventListener('load',update);update()
+})()
 </script>
 </body>
 </html>
