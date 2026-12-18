@@ -237,11 +237,12 @@ const DATA = {
     // [years, degree, school]
     education: [
       ["2027 –", "M.S. in Automotive Engineering", "Hanyang University (from March 2027)"],
-      ["2020 – 2026", "B.S. in Automotive Engineering", "Hanyang University"]
+      ["2020 – 2027", "B.S. in Automotive Engineering", "Hanyang University (graduating February 2027)"]
     ]
   },
 
   news: [
+    ["2026.12", "<b>From Which to When</b> (StepMIL) on temporal localization in time series was accepted to <b>ICLR 2027</b>."],
     ["2026", "<b>RoboGeo</b> was accepted to <b>WACV 2027</b> in Round 1 (Evaluations &amp; Datasets Track)."],
     ["2026.09", "Our preprint <a href=\"https://arxiv.org/abs/2609.29835\">Retrieve-to-Localize</a> on LLM-based spatial grounding in LiDAR is on arXiv."],
     ["2025", "Won <b>1st place</b> at the 1st Korean Formula Student Driverless Competition as team lead."],
@@ -251,6 +252,15 @@ const DATA = {
 
   pubNote: "(* denotes equal contribution)",
   publications: [
+    {
+      title: "From Which to When: Multiple Instance Learning for Temporal Localization in Time Series",
+      authors: "Jaehoon Ahn*, Giyong Moon*, Soonmin Hwang",
+      venue: "ICLR 2027", highlight: "", track: "",
+      tagline: "StepMIL extends time-series MIL from sequence classification to temporal localization, finding when each class occurs from class-set labels alone.",
+      thumb: "assets/stepmil.png", poster: "",
+      links: { PDF: "https://openreview.net/pdf?id=PgihJ5B0yl", OpenReview: "https://openreview.net/forum?id=PgihJ5B0yl" },
+      bibtex: "@inproceedings{ahn2027which,\n  title     = {From Which to When: Multiple Instance Learning for Temporal Localization in Time Series},\n  author    = {Jaehoon Ahn and Giyong Moon and Soonmin Hwang},\n  booktitle = {International Conference on Learning Representations (ICLR)},\n  year      = {2027},\n  url       = {https://openreview.net/forum?id=PgihJ5B0yl}\n}"
+    },
     {
       title: "RoboGeo: Benchmarking Camera-Geometry Robustness in Multi-Camera BEV Perception",
       authors: "Jeongtae Kim*, Giyong Moon*, Chanyoung Lee, Soonmin Hwang",
@@ -288,7 +298,7 @@ const DATA = {
     ["", "Gold Prize (1st), 6th Engineering Fundamentals Design Contest"]
   ],
 
-  updated: "November 2026"
+  updated: "December 2026"
 };
 </script>
 
