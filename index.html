@@ -256,7 +256,7 @@ const DATA = {
       title: "From Which to When: Multiple Instance Learning for Temporal Localization in Time Series",
       authors: "Jaehoon Ahn*, Giyong Moon*, Soonmin Hwang",
       venue: "ICLR 2027", highlight: "", track: "",
-      tagline: "StepMIL extends time-series MIL from sequence classification to temporal localization, finding when each class occurs from class-set labels alone.",
+      tagline: "StepMIL learns when each class occurs from sequence-level labels alone through class-wise sparse evidence selection and local soft-target propagation.",
       thumb: "assets/stepmil.png", poster: "",
       links: {},
       bibtex: "@inproceedings{ahn2027which,\n  title     = {From Which to When: Multiple Instance Learning for Temporal Localization in Time Series},\n  author    = {Jaehoon Ahn and Giyong Moon and Soonmin Hwang},\n  booktitle = {International Conference on Learning Representations (ICLR)},\n  year      = {2027}\n}"
@@ -264,8 +264,8 @@ const DATA = {
     {
       title: "RoboGeo: Benchmarking Camera-Geometry Robustness in Multi-Camera BEV Perception",
       authors: "Jeongtae Kim*, Giyong Moon*, Chanyoung Lee, Soonmin Hwang",
-      venue: "WACV 2027", highlight: "Round 1 Acceptance", track: "Evaluations & Datasets Track",
-      tagline: "A CARLA benchmark for camera-geometry robustness, with viewpoint-perturbation and cross-platform (sedan, SUV, bus) transfer protocols.",
+      venue: "WACV 2027", highlight: "", track: "Evaluations & Datasets Track",
+      tagline: "RoboGeo reveals how changes in camera geometry affect BEV perception through controlled viewpoint perturbations and cross-platform evaluation across sedans, SUVs, and buses.",
       thumb: "assets/robogeo.mp4", poster: "assets/robogeo_poster.webp",
       links: { Project: "https://robogeo2027.github.io/", Code: "https://github.com/shdragron/RoboGeo", Dataset: "https://huggingface.co/datasets/shdragron/RoboGeo" },
       bibtex: "@inproceedings{robogeo2027,\n  title     = {RoboGeo: Benchmarking Camera-Geometry Robustness in Multi-Camera BEV Perception},\n  author    = {Jeongtae Kim and Giyong Moon and Chanyoung Lee and Soonmin Hwang},\n  booktitle = {Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)},\n  year      = {2027}\n}"
@@ -273,10 +273,10 @@ const DATA = {
     {
       title: "Retrieve-to-Localize: Bridging Large Language Models and LiDAR Geometry for Spatial Grounding",
       authors: "Byounggun Park*, Giyong Moon*, Jusung Kim, Soonmin Hwang",
-      venue: "arXiv preprint 2026", highlight: "", track: "",
-      tagline: "A LiDAR–language benchmark and model for spatial grounding in driving environments, with strong zero-shot cross-dataset generalization.",
+      venue: "arXiv preprint, 2026", preprint: true, highlight: "", track: "",
+      tagline: "SpatialLiDAR-LM grounds complex language queries in 3D space through language-conditioned proposal retrieval and local geometric refinement.",
       thumb: "assets/spatiallidar.webp", poster: "",
-      links: { PDF: "https://arxiv.org/pdf/2609.29835", arXiv: "https://arxiv.org/abs/2609.29835" },
+      links: { Paper: "https://arxiv.org/pdf/2609.29835", arXiv: "https://arxiv.org/abs/2609.29835" },
       bibtex: "@article{park2026retrieve,\n  title   = {Retrieve-to-Localize: Bridging Large Language Models and LiDAR Geometry for Spatial Grounding},\n  author  = {Park, Byounggun and Moon, Giyong and Kim, Jusung and Hwang, Soonmin},\n  journal = {arXiv preprint arXiv:2609.29835},\n  year    = {2026}\n}"
     }
   ],
@@ -354,12 +354,12 @@ const DATA = {
     return `<article class="pub">
       <div>
         <h3>${first ? `<a href="${esc(first)}"${ext(first)}>${esc(p.title)}</a>` : esc(p.title)}</h3>
-        <div class="venue"><em>${esc(p.venue)}</em>${p.highlight ? ` <span class="hl">(${esc(p.highlight)})</span>` : ""}${p.track ? ` <span class="track">· ${esc(p.track)}</span>` : ""}</div>
-        ${p.tagline ? `<div class="tl">${esc(p.tagline)}</div>` : ""}
         <div class="authors">${boldMe(p.authors)}</div>
+        <div class="venue">${p.preprint ? `<em>${esc(p.venue)}</em>` : `<strong>${esc(p.venue)}</strong>`}${p.highlight ? ` <span class="hl">(${esc(p.highlight)})</span>` : ""}${p.track ? ` <span class="track">· ${esc(p.track)}</span>` : ""}</div>
+        ${p.tagline ? `<div class="tl">${esc(p.tagline)}</div>` : ""}
         <div class="btns">
           ${Object.entries(p.links).map(([k,v]) => `<a href="${esc(v)}"${ext(v)}>${esc(k)}</a>`).join("")}
-          ${p.bibtex ? `<button type="button" aria-expanded="false" aria-controls="bib${n}" data-bib="${n}">Cite</button>` : ""}
+          ${p.bibtex ? `<button type="button" aria-expanded="false" aria-controls="bib${n}" data-bib="${n}">BibTeX</button>` : ""}
         </div>
         ${p.bibtex ? `<div class="bib" id="bib${n}" hidden><pre id="bibpre${n}">${esc(p.bibtex)}</pre><button class="copy" type="button" data-copy="#bibpre${n}">Copy</button></div>` : ""}
       </div>
