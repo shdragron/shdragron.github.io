@@ -243,7 +243,7 @@ const DATA = {
     bio: [
       "I am an undergraduate researcher at the <a href=\"https://ircv.hanyang.ac.kr/\" target=\"_blank\" rel=\"noopener\">IRCV Lab</a>, Hanyang University, advised by Prof. Soonmin Hwang, and will begin my M.S. in Automotive Engineering there in March 2027.",
       "My research interests lie in <strong>Computer Vision and Spatial Intelligence</strong>. I am particularly interested in learning robust and generalizable representations of the physical world, with a focus on 3D perception and spatial reasoning for autonomous driving. My long-term goal is to advance Physical AI by bridging perception, reasoning, and action.",
-      "Before pursuing AI research, I designed and analyzed Forsythia, an electric race car, with Hanyang's Formula Student team, <a href=\"https://racehanyang.com/\" target=\"_blank\" rel=\"noopener\">RACE</a>. This experience continues to shape my interest in building intelligent systems that operate reliably in the real world."
+      "Before pursuing AI research, I designed and analyzed the <button type='button' id='car-name' aria-controls='car-photo' aria-expanded='false' aria-label='Forsythia photo'>Forsythia</button> E-Formula car with Hanyang University's <a href=\"https://racehanyang.com/\" target=\"_blank\" rel=\"noopener\">RACE</a> team. This experience continues to shape my interest in building intelligent systems that operate reliably in the real world."
     ],
     interests: [
       "3D Perception & Spatial Reasoning",
@@ -430,6 +430,41 @@ const DATA = {
   links.forEach((a,i)=>sections[i]===active?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'))
  }
  addEventListener('scroll',update,{passive:true});addEventListener('resize',()=>{open(false);update()});addEventListener('load',update);update()
+})()
+</script>
+<style>
+#car-name{appearance:none;border:0;padding:0;margin:0;background:none;font:inherit;color:inherit;cursor:pointer;vertical-align:baseline;text-decoration:underline solid currentColor 1px;text-underline-offset:3px}
+#car-name{color:color-mix(in srgb,var(--text) 70%,var(--link));transition:color .18s}
+#car-name[aria-expanded=true]{color:color-mix(in srgb,var(--text) 35%,var(--link))}
+#car-photo{margin:0;position:fixed;z-index:20;border-radius:12px;background:var(--bg);box-shadow:0 8px 32px #0003,0 0 0 1px var(--line);padding:5px}
+#car-photo img{display:block;border-radius:8px;width:100%;aspect-ratio:900/680}
+@media(prefers-reduced-motion:no-preference){#car-photo{animation:showCar .17s ease-out}@keyframes showCar{from{opacity:0;transform:translateY(4px)}}}
+</style>
+<figure hidden id="car-photo"><img src="assets/forsythia.jpg" alt="Forsythia, Hanyang University's electric Formula Student race car, on track"></figure>
+<script>
+(()=>{
+const btn=document.getElementById('car-name'),photo=document.getElementById('car-photo')
+let timer
+function place(){
+ const r=btn.getBoundingClientRect(),above=r.top-12,below=innerHeight-r.bottom-12
+ const up=above>=260||above>below
+ const w=Math.min(324,innerWidth-24,(Math.max(above,below)-24)*900/680+10)
+ photo.style.width=w+'px'
+ photo.style.left=Math.max(12,Math.min(innerWidth-w-12,r.left+(r.width-w)/2))+'px'
+ photo.style.top=(up?above-photo.offsetHeight:r.bottom+12)+'px'
+}
+function show(){clearTimeout(timer);photo.hidden=false;btn.setAttribute('aria-expanded','true');place()}
+function hide(){clearTimeout(timer);photo.hidden=true;btn.setAttribute('aria-expanded','false')}
+function leave(e){if(e.pointerType==='mouse')timer=setTimeout(hide,220)}
+btn.onpointerenter=e=>{if(e.pointerType==='mouse')show()}
+btn.onfocus=()=>{if(btn.matches(':focus-visible'))show()}
+btn.onblur=hide
+btn.onclick=e=>{if(e.pointerType==='mouse')show();else photo.hidden?show():hide()}
+btn.onpointerleave=photo.onpointerleave=leave
+photo.onpointerenter=()=>clearTimeout(timer)
+document.addEventListener('pointerdown',e=>{if(!btn.contains(e.target)&&!photo.contains(e.target))hide()})
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()})
+addEventListener('scroll',hide,{passive:true});addEventListener('resize',hide)
 })()
 </script>
 </body>
