@@ -19,8 +19,9 @@ jobs:
       - uses: actions/checkout@v4
       - name: Collect site files
         run: |
+          node render.cjs
           mkdir _site
-          cp -r index.html assets .nojekyll _site/
+          cp -r index.html robots.txt sitemap.xml assets .nojekyll _site/
       - name: Deploy to gh-pages
         uses: JamesIves/github-pages-deploy-action@v4
         with:
