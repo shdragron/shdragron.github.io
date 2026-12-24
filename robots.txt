@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://shdragron.github.io/sitemap.xml
